@@ -1,4 +1,4 @@
-package co.com.bdb.automation.steps;
+package co.com.bdb.automation.stepdefinitions;
 
 import io.cucumber.java.en.When;
 import io.restassured.response.Response;

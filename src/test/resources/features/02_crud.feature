@@ -1,27 +1,29 @@
 @Regression
-Feature: API Testing CRUD en ReqRes
+Feature: CRUD de usuarios en ReqRes API
+  Como QA
+  Quiero validar los métodos GET, POST, PUT, PATCH y DELETE
+  Para asegurar que la API responde correctamente
 
-  Scenario: Obtener lista de usuarios
-    Given la API de ReqRes está disponible
-    When consulto la lista de usuarios en la página 2
-    Then la respuesta debe contener usuarios
+  Scenario: Consultar lista de usuarios
+    When consulto los usuarios
+    Then la respuesta tiene status 200
+    And la respuesta cumple con el esquema "data/getUsersSchema.json"
 
   Scenario: Crear un nuevo usuario
-    Given la API de ReqRes está disponible
-    When creo un usuario con nombre "Luis" y trabajo "QA Engineer"
-    Then el usuario debe ser creado exitosamente
+    When creo un usuario
+    Then la respuesta tiene status 201
+    And la respuesta cumple con el esquema "data/createUserSchema.json"
 
   Scenario: Actualizar usuario con PUT
-    Given la API de ReqRes está disponible
-    When actualizo el usuario con id "2" con nombre "Luis" y trabajo "Senior QA"
-    Then la respuesta debe reflejar el cambio con PUT
+    When actualizo un usuario con PUT
+    Then la respuesta tiene status 200
+    And la respuesta cumple con el esquema "data/updateUserSchema.json"
 
   Scenario: Actualizar usuario con PATCH
-    Given la API de ReqRes está disponible
-    When modifico parcialmente el usuario con id "2" con nombre "Luis" y trabajo "Lead QA"
-    Then la respuesta debe reflejar el cambio con PATCH
+    When actualizo un usuario con PATCH
+    Then la respuesta tiene status 200
+    And la respuesta cumple con el esquema "data/updateUserSchema.json"
 
-  Scenario: Eliminar usuario
-    Given la API de ReqRes está disponible
-    When elimino el usuario con id "2"
-    Then la respuesta debe ser exitosa con status 204
+  Scenario: Eliminar un usuario
+    When elimino un usuario
+    Then la respuesta tiene status 204

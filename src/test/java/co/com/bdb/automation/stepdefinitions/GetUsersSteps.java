@@ -1,8 +1,7 @@
-package co.com.bdb.automation.steps;
+package co.com.bdb.automation.stepdefinitions;
 
 
 import co.com.bdb.automation.support.Config;
-import co.com.bdb.automation.support.EnvironmentValuesTask;
 import io.cucumber.java.en.*;
 import io.restassured.response.Response;
 import static io.restassured.RestAssured.*;

@@ -1,4 +1,4 @@
-package co.com.bdb.automation.steps;
+package co.com.bdb.automation.stepdefinitions;
 
 import co.com.bdb.automation.support.RequestSignerAWS;
 import io.cucumber.java.en.When;
