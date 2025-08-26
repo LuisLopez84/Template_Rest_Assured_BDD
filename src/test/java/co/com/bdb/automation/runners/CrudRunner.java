@@ -8,6 +8,7 @@ import io.cucumber.testng.CucumberOptions;
         glue = "co.com.bdb.automation.stepdefinitions",
         plugin = {
                 "pretty",
+                "summary",
                 "io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm",
                 "html:target/cucumber-reports/html-report",
                 "json:target/cucumber-reports/cucumber.json"

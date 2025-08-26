@@ -21,6 +21,11 @@
         <testng.version>7.10.2</testng.version>
         <restassured.version>5.4.0</restassured.version>
         <allure.version>2.24.0</allure.version>
+
+        <!-- Forzar allure -->
+        <allure.results.directory>allure-results</allure.results.directory>
+        <allure.link.issue.pattern>https://mi-jira/browse/{}</allure.link.issue.pattern>
+        <allure.link.tms.pattern>https://mi-tms/tests/{}</allure.link.tms.pattern>
     </properties>
 
     <dependencies>
@@ -122,16 +127,28 @@
                         <include>**/*Runner.java</include>
                     </includes>
                     <systemPropertyVariables>
-                        <cucumber.plugin>pretty, io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm</cucumber.plugin>
+                        <!-- Reportes Cucumber -->
+                        <cucumber.plugin>pretty, summary, io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm</cucumber.plugin>
+
+                        <!-- Forzar directorio de Allure -->
+                        <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
                     </systemPropertyVariables>
                 </configuration>
             </plugin>
 
-            <!-- Allure Maven Plugin -->
             <plugin>
                 <groupId>io.qameta.allure</groupId>
                 <artifactId>allure-maven</artifactId>
-                <version>2.12.0</version>
+                <version>2.11.2</version>
+                <executions>
+                    <execution>
+                        <id>allure-report</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
