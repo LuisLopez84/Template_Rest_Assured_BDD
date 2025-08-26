@@ -1,0 +1,8 @@
+{
+  "_comentario": "Archivo para el envío de datos a los requests de los métodos PUT",
+  "title": "Updated Test Product",
+  "price": 39.99,
+  "description": "Producto de prueba actualizado con PUT.",
+  "image": "https://i.pravatar.cc",
+  "category": "electronics"
+}
