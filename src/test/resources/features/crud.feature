@@ -14,7 +14,7 @@ Feature: CRUD de productos en FakeStoreAPI
     Given url "https://fakestoreapi.com/products"
     And el request body desde el archivo "data/productData.json"
     When ejecuto el método POST
-    Then el código de estado debe ser 200
+    Then el código de estado debe ser 201
     And la respuesta debe coincidir con el esquema "schemas/singleProductSchema.json"
 
   Scenario: Obtener un producto existente

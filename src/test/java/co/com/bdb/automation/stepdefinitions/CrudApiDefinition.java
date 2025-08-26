@@ -36,21 +36,25 @@ public class CrudApiDefinition {
     // ---------- WHEN ----------
     @When("ejecuto el método GET")
     public void ejecuto_el_metodo_get() {
+
         response = given().get(baseUrl);
     }
 
     @When("ejecuto el método POST")
     public void ejecuto_el_metodo_post() {
+
         response = request.when().post(baseUrl);
     }
 
     @When("ejecuto el método PUT")
     public void ejecuto_el_metodo_put() {
+
         response = request.when().put(baseUrl);
     }
 
     @When("ejecuto el método DELETE")
     public void ejecuto_el_metodo_delete() {
+
         response = given().delete(baseUrl);
     }
 
