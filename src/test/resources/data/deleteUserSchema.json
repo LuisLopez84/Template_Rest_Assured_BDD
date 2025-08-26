@@ -1,6 +1,0 @@
-{
-  "_comentario": "Esquema de vlidación para validar el esquema/formato del json del DELETE /api/users/{id} (la API devuelve 204 No Content, sin body). Aquí realmente no se necesita validar un JSON, solo el código de estado. Se crea un schema vacío (para mantener consistencia en el framework):",
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "type": "object",
-  "properties": {}
-}
