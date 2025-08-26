@@ -1,29 +1,36 @@
 @Regression
-Feature: CRUD de usuarios en ReqRes API
-  Como QA
-  Quiero validar los métodos GET, POST, PUT, PATCH y DELETE
-  Para asegurar que la API responde correctamente
+Feature: CRUD de productos en FakeStoreAPI
+  Como tester
+  Quiero realizar pruebas de API sobre productos
+  Para validar las operaciones CRUD en https://fakestoreapi.com
 
-  Scenario: Consultar lista de usuarios
-    When consulto los usuarios
-    Then la respuesta tiene status 200
-    And la respuesta cumple con el esquema "data/getUsersSchema.json"
+  Scenario: Obtener todos los productos
+    Given url "https://fakestoreapi.com/products"
+    When method GET
+    Then status 200
+    And the response should match schema "schemas/allProductsSchema.json"
 
-  Scenario: Crear un nuevo usuario
-    When creo un usuario
-    Then la respuesta tiene status 201
-    And la respuesta cumple con el esquema "data/createUserSchema.json"
+  Scenario: Crear un nuevo producto
+    Given url "https://fakestoreapi.com/products"
+    And request body from file "data/productData.json"
+    When method POST
+    Then status 200
+    And the response should match schema "schemas/singleProductSchema.json"
 
-  Scenario: Actualizar usuario con PUT
-    When actualizo un usuario con PUT
-    Then la respuesta tiene status 200
-    And la respuesta cumple con el esquema "data/updateUserSchema.json"
+  Scenario: Obtener un producto existente
+    Given url "https://fakestoreapi.com/products/1"
+    When method GET
+    Then status 200
+    And the response should match schema "schemas/singleProductSchema.json"
 
-  Scenario: Actualizar usuario con PATCH
-    When actualizo un usuario con PATCH
-    Then la respuesta tiene status 200
-    And la respuesta cumple con el esquema "data/updateUserSchema.json"
+  Scenario: Actualizar un producto existente
+    Given url "https://fakestoreapi.com/products/1"
+    And request body from file "data/productData.json"
+    When method PUT
+    Then status 200
+    And the response should match schema "schemas/singleProductSchema.json"
 
-  Scenario: Eliminar un usuario
-    When elimino un usuario
-    Then la respuesta tiene status 204
+  Scenario: Eliminar un producto existente
+    Given url "https://fakestoreapi.com/products/1"
+    When method DELETE
+    Then status 200

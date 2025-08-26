@@ -7,20 +7,34 @@ import io.restassured.response.Response;
 import org.json.JSONObject;
 import org.testng.Assert;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 
+import io.restassured.specification.RequestSpecification;
+import static io.restassured.RestAssured.given;
+
 public class CrudDefinition {
 
     private Response response;
+    private RequestSpecification request;  // <--- FALTA ESTO
 
-    @Given("la API de ReqRes está disponible")
-    public void laApiDeReqResEstaDisponible() {
-        RestAssured.baseURI = "https://reqres.in/api";
+    @Given("request body from file {string}")
+    public void requestBodyFromFile(String filePath) throws IOException {
+        String json = new String(Files.readAllBytes(Paths.get("src/test/resources/" + filePath)));
+        request = given()
+                .header("Content-Type", "application/json")
+                .body(json);
     }
+
+    @When("consulto los usuarios")
+    public void consultoLosUsuarios() {
+        response = request.when().get("https://fakestoreapi.com/products");
+    }
+}
 
     // ---------------- GET ----------------
     @When("consulto los usuarios")

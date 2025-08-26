@@ -1,0 +1,8 @@
+{
+  "_comentario": "Archivo para el envío de datos a los requests de los métodos POST, PUT y PATCH",
+  "title": "Test Automation Product",
+  "price": 99.99,
+  "description": "This is a product created by automated tests",
+  "image": "https://i.pravatar.cc",
+  "category": "electronics"
+}
