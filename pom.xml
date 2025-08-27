@@ -5,7 +5,7 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>co.com.bdb.automation</groupId>
+    <groupId>co.com.automation.template</groupId>
     <artifactId>template-api-rest-assured-master</artifactId>
     <version>1.0-SNAPSHOT</version>
     <name>API Testing Rest-Assured + Cucumber + TestNG</name>

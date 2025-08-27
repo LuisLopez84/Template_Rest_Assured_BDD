@@ -1,4 +1,4 @@
-package co.com.bdb.automation.support;
+package co.com.template.automationapi.support;
 
 import com.amazonaws.DefaultRequest;
 import com.amazonaws.Request;

@@ -1,6 +1,6 @@
-package co.com.bdb.automation.stepdefinitions;
+package co.com.template.automationapi.stepdefinitions;
 
-import co.com.bdb.automation.support.RequestSignerAWS;
+import co.com.template.automationapi.support.RequestSignerAWS;
 import io.cucumber.java.en.When;
 import io.restassured.http.Headers;
 import io.restassured.response.Response;

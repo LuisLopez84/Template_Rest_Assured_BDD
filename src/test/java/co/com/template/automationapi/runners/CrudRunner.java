@@ -1,11 +1,11 @@
-package co.com.bdb.automation.runners;
+package co.com.template.automationapi.runners;
 
 import io.cucumber.testng.AbstractTestNGCucumberTests;
 import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(
         features = "src/test/resources/features",
-        glue = "co.com.bdb.automation.stepdefinitions",
+        glue = "co.com.template.automationapi.stepdefinitions",
         plugin = {
                 "pretty",
                 "summary",

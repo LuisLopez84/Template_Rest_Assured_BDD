@@ -1,4 +1,4 @@
-package co.com.bdb.automation.stepdefinitions;
+package co.com.template.automationapi.stepdefinitions;
 
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;

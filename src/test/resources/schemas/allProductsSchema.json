@@ -1,5 +1,5 @@
 {
-  "_comentario": "Esquema de vlidación para validar el esquema/formato del json del GET all products",
+  "_comentario": "Esquema para validar el esquema/formato del json del GET all products",
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "array",
   "items": {
